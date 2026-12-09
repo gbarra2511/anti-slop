@@ -1,4 +1,6 @@
-# anti-slop
+# anti-slop skill
+
+A Anti-slop skill serve para oferecer aos seus agentes as instruções que impedem de escrever arquivos * .md sem motivo, e o ferramental correto para entender as rotas, navegar pela sua solução e entender as FSTM.
 
 Dê ao seu agente um mapa do produto. Quando uma melhoria muda um caminho, ele sabe onde a jornada começa, o que precisa continuar funcionando e como mostrar que a mudança deu certo.
 
