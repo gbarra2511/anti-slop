@@ -1,25 +1,25 @@
 # anti-slop skill
 
-A Anti-slop skill serve para oferecer aos seus agentes as instruções que impedem de escrever arquivos * .md sem motivo, e o ferramental correto para entender as rotas, navegar pela sua solução e entender as FSTM.
+Give your coding agents a map of the product and a way to prove their changes work. Anti-slop tells agents to create Markdown files only when asked and helps them find the right route, navigate the app, and follow state transitions.
 
-Dê ao seu agente um mapa do produto. Quando uma melhoria muda um caminho, ele sabe onde a jornada começa, o que precisa continuar funcionando e como mostrar que a mudança deu certo.
+When an improvement changes a flow, your agent knows where the journey starts, what needs to keep working, and how to verify the result. The feature map lives alongside the code and keeps track of who uses each feature, how they get there, what should happen, and how to check it.
 
-`anti-slop` é uma skill para Codex e Claude Code que ajuda a **acompanhar as rotas e jornadas do produto conforme ele evolui**. O mapa fica junto ao código e registra quem usa a funcionalidade, por onde entra, o que deve acontecer e como conferir.
+Use it with Codex, Claude Code, or other agents that support `SKILL.md`.
 
-## Use para
+## Use it to
 
-- **Implementar melhorias** aproveitando o fluxo existente e atualizando o mapa quando uma rota, um passo ou um resultado mudar.
-- **Corrigir bugs** identificando a jornada afetada e repetindo as ações que revelam o problema.
-- **Revisar mudanças** conferindo os caminhos afetados e registrando o que foi observado e o que ficou pendente.
-- **Criar o primeiro mapa** com as jornadas principais. O agente cria arquivos Markdown quando você pede e atualiza a documentação existente quando ela é afetada. Se você quiser um diagrama Mermaid, ele confirma antes de incluir.
+- **Ship improvements.** Build on the existing flow and update the map when a route, step, or outcome changes.
+- **Fix bugs.** Find the affected journey and repeat the actions that expose the problem.
+- **Review changes.** Walk the affected paths and report what you observed and what's still open.
+- **Build your first feature map.** Start with the main journeys. Keep existing docs up to date as the product changes. The agent asks before adding a Mermaid diagram.
 
-## Na prática
+## In practice
 
-> **Pedido** “Troque a rota `/pedidos` por `/minha-conta/pedidos` e preserve os links antigos.”
+> Move `/orders` to `/account/orders` and keep old links working.
 
-O agente localiza no mapa como a pessoa chega a **Meus pedidos**, altera a rota e registra o novo caminho e o redirecionamento. Depois, entra pelo menu da conta e abre um link antigo para conferir que ambos chegam à mesma lista. A resposta final diz quais caminhos foram exercitados e o que apareceu em cada um.
+The agent looks up how users reach **My Orders**, changes the route, and updates the map with the new path and redirect. Then it opens **My Orders** from the account menu and follows an old link. Both should show the same order list. The agent reports which paths it tried and what it saw.
 
-## Instalação
+## Install
 
 ### Codex
 
@@ -28,7 +28,7 @@ mkdir -p ~/.agents/skills
 git clone https://github.com/gbarra2511/anti-slop.git ~/.agents/skills/anti-slop
 ```
 
-Abra uma nova sessão e invoque `$anti-slop`.
+Open a new session and invoke `$anti-slop`.
 
 ### Claude Code
 
@@ -37,8 +37,8 @@ mkdir -p ~/.claude/skills
 git clone https://github.com/gbarra2511/anti-slop.git ~/.claude/skills/anti-slop
 ```
 
-Abra uma nova sessão e invoque `/anti-slop`.
+Open a new session and invoke `/anti-slop`.
 
-Para aplicar a regra de criação de Markdown em todas as sessões, inclua-a também nas instruções globais do seu agente.
+To apply the Markdown rule in every session, add it to your agent's global instructions.
 
-As rotinas de mapa e verificação foram inspiradas no [pstack de Lauren Tan](https://github.com/cursor/plugins/tree/main/pstack).
+The feature map and verification workflow were inspired by [Lauren Tan's pstack](https://github.com/cursor/plugins/tree/main/pstack).
